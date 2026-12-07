@@ -1,0 +1,185 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RepeatOffender.SettingsDialog"
+        Title="Settings" Width="460" SizeToContent="Height" CanResize="False"
+        Icon="/Assets/RepeatOffender.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource AppSurfaceBrush}">
+  <Window.Styles>
+    <!-- Fluent's tab headers are sized for page titles. -->
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
+  </Window.Styles>
+  <StackPanel Margin="26" Spacing="14">
+    <TextBlock Text="Settings" FontSize="23" FontWeight="SemiBold" />
+
+    <!-- Every tab gets the same height, so switching doesn't resize the window. -->
+    <TabControl Padding="0,12,0,0">
+      <TabItem Header="General">
+        <StackPanel Spacing="14" MinHeight="600">
+          <TextBlock Text="HISTORY" FontSize="12" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Keep the last" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="MaxClips" Width="130" Minimum="1" Maximum="10000" Increment="10" FormatString="0" AutomationProperties.Name="Clips to keep" />
+            <TextBlock Text="clips" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="Older clips are deleted as new ones come in. Trophies don't count and are never deleted."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="0,-8,0,0" />
+
+          <TextBlock Text="WINDOW" FontSize="12" FontWeight="SemiBold" Margin="0,10,0,0" />
+          <CheckBox x:Name="AutoHide" Content="Hide when another window is clicked" />
+          <TextBlock Text="Unless Keep on top is on (Ctrl+P, or the title bar's menu)."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+          <CheckBox x:Name="OpenAtCursor" Content="Open next to the mouse" />
+          <TextBlock Text="Otherwise it opens wherever it was last."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+
+          <TextBlock Text="STARTUP" FontSize="12" FontWeight="SemiBold" Margin="0,10,0,0" />
+          <CheckBox x:Name="StartWithWindows" Content="Start Repeat Offender when you sign in to Windows" />
+          <TextBlock Text="It starts quietly in the tray. If you move Repeat Offender, turn this on again."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+          <TextBlock x:Name="StartupError" Foreground="{DynamicResource AppErrorBrush}" TextWrapping="Wrap" IsVisible="False" />
+
+          <TextBlock Text="UPDATES" FontSize="12" FontWeight="SemiBold" Margin="0,10,0,0" />
+          <CheckBox x:Name="AutoUpdateApp" Content="Keep Repeat Offender up to date" />
+          <StackPanel x:Name="AppCheckRow" Orientation="Horizontal" Spacing="10" Margin="28,0,0,0">
+            <TextBlock Text="Check every" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="AppCheckHours" Width="130" Minimum="1" Maximum="720" Increment="1" FormatString="0" AutomationProperties.Name="Hours between checks for a new version" />
+            <TextBlock Text="hours" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock x:Name="AutoUpdateAppHint" TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Look">
+        <StackPanel Spacing="14" MinHeight="600">
+          <TextBlock Text="CLIPS" FontSize="12" FontWeight="SemiBold" />
+          <Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+            <TextBlock Text="Font" VerticalAlignment="Center" />
+            <ComboBox x:Name="ListFont" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" MaxDropDownHeight="320" AutomationProperties.Name="Clips font" />
+            <TextBlock Grid.Row="1" Text="Size" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="ListFontSize" Grid.Row="1" Grid.Column="1" Width="130" HorizontalAlignment="Left"
+                           Minimum="8" Maximum="32" Increment="1" FormatString="0.#" AutomationProperties.Name="Clips font size" />
+            <TextBlock Grid.Row="2" Text="Padding" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="ClipPadding" Grid.Row="2" Grid.Column="1" Width="130" HorizontalAlignment="Left"
+                           Minimum="0" Maximum="20" Increment="1" FormatString="0" AutomationProperties.Name="Padding above and below each clip" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="pixels above and below" VerticalAlignment="Center" />
+          </Grid>
+          <CheckBox x:Name="RoundedSelection" Content="Round the corners of the highlight" />
+          <Border BorderBrush="{DynamicResource AppLineBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10">
+            <TextBlock x:Name="FontSample" Text="Copies relentlessly. Leaves no trace." TextWrapping="Wrap" />
+          </Border>
+          <TextBlock Text="Smaller fits more clips on the screen; 0 padding packs them tightest. Menus and dialogs keep the usual font."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="0,-8,0,0" />
+
+          <TextBlock Text="HEIGHT" FontSize="12" FontWeight="SemiBold" Margin="0,10,0,0" />
+          <CheckBox x:Name="AutoHeight" Content="Grow and shrink to fit the clips" />
+          <StackPanel x:Name="MaxHeightRow" Orientation="Horizontal" Spacing="10" Margin="28,0,0,0">
+            <TextBlock Text="Up to" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="MaxHeightPercent" Width="130" Minimum="20" Maximum="100" Increment="5" FormatString="0" AutomationProperties.Name="Largest height, percent of the screen" />
+            <TextBlock Text="% of the screen's height" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="Otherwise it keeps the height you drag it to. The width is always yours to drag."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Hotkeys">
+        <StackPanel Spacing="14" MinHeight="600">
+          <TextBlock Text="Click a box and press the keys. Backspace clears it, which turns that hotkey off."
+                     TextWrapping="Wrap" Opacity="0.65" />
+          <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto" RowSpacing="10">
+            <TextBlock Text="Show Repeat Offender" VerticalAlignment="Center" />
+            <TextBox x:Name="Hotkey" Grid.Column="1" IsReadOnly="True" PlaceholderText="Off" AutomationProperties.Name="Show hotkey" />
+            <TextBlock Grid.Row="1" Text="Generate password" VerticalAlignment="Center" />
+            <TextBox x:Name="PasswordHotkey" Grid.Row="1" Grid.Column="1" IsReadOnly="True" PlaceholderText="Off" AutomationProperties.Name="Password hotkey" />
+          </Grid>
+
+          <TextBlock Text="IGNORE THESE WINDOWS" FontSize="12" FontWeight="SemiBold" Margin="0,10,0,0" />
+          <TextBox x:Name="IgnoreWindows" AcceptsReturn="True" TextWrapping="NoWrap" Height="96"
+                   PlaceholderText="Remote Desktop&#10;VMware" AutomationProperties.Name="Windows to ignore" />
+          <TextBlock Text="One per line, part of the window's title. While one of these has the focus the hotkeys are let go, so that window gets the keys."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="0,-8,0,0" />
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Preview">
+        <StackPanel Spacing="14" MinHeight="600">
+          <CheckBox x:Name="Preview" Content="Show a preview when hovering over a clip" />
+          <StackPanel x:Name="PreviewRows" Spacing="14" Margin="28,0,0,0">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Show it" />
+              <RadioButton x:Name="PreviewAtWindow" GroupName="PreviewAt" Content="Beside the window" />
+              <RadioButton x:Name="PreviewAtMouse" GroupName="PreviewAt" Content="Next to the mouse" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="Up to" VerticalAlignment="Center" />
+              <NumericUpDown x:Name="PreviewSize" Width="130" Minimum="120" Maximum="2000" Increment="40" FormatString="0" AutomationProperties.Name="Largest preview size" />
+              <TextBlock Text="pixels wide and high" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="After hovering for" VerticalAlignment="Center" />
+              <NumericUpDown x:Name="PreviewDelay" Width="130" Minimum="0" Maximum="5000" Increment="100" FormatString="0" AutomationProperties.Name="Hover time before the preview" />
+              <TextBlock Text="milliseconds" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="0 shows it straight away. Beside the window it goes on whichever side has room; next to the mouse it follows the mouse."
+                       TextWrapping="Wrap" Opacity="0.65" Margin="0,-8,0,0" />
+            <CheckBox x:Name="PreviewMarkdown" Content="Show Markdown formatted" />
+            <TextBlock Text="Headings, lists, code, quotes and tables, as in chats, READMEs and GitHub. Plain text stays plain."
+                       TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+          </StackPanel>
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="Passwords">
+        <StackPanel Spacing="14" MinHeight="600">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Length" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="PasswordLength" Width="120" Minimum="4" Maximum="256" Increment="1" FormatString="0" AutomationProperties.Name="Password length" />
+            <TextBlock Text="characters" VerticalAlignment="Center" />
+          </StackPanel>
+          <CheckBox x:Name="PasswordNumbers" Content="Include numbers" />
+          <CheckBox x:Name="PasswordSymbols" Content="Include symbols" />
+          <TextBlock Text="Letters are always included. Look-alikes such as l, 1, O and 0 are left out, and so are quotes and backslashes."
+                     TextWrapping="Wrap" Opacity="0.65" />
+          <Border BorderBrush="{DynamicResource AppLineBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10">
+            <TextBlock x:Name="PasswordSample" FontFamily="Cascadia Mono, Consolas, monospace" TextWrapping="Wrap" />
+          </Border>
+
+          <CheckBox x:Name="KeepPasswords" Content="Keep generated passwords in the history" Margin="0,10,0,0" />
+          <StackPanel x:Name="PasswordSecondsRow" Orientation="Horizontal" Spacing="10" Margin="28,0,0,0">
+            <TextBlock Text="Remove them after" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="PasswordSeconds" Width="130" Minimum="0" Maximum="86400" Increment="15" FormatString="0" AutomationProperties.Name="Seconds before a password removes itself" />
+            <TextBlock Text="seconds" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="0 keeps them. Either way they're kept out of Windows' clipboard history. Ctrl+T on one keeps it for good."
+                     TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
+
+          <CheckBox x:Name="PasswordToast" Content="Show a toast when a password is copied" Margin="0,10,0,0" />
+          <Grid x:Name="ToastRows" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10" Margin="28,0,0,0">
+            <TextBlock Text="Show it" VerticalAlignment="Center" />
+            <ComboBox x:Name="ToastAt" Grid.Column="1" Width="170" AutomationProperties.Name="Where the toast shows">
+              <ComboBoxItem Content="Next to the mouse" />
+              <ComboBoxItem Content="Top left" />
+              <ComboBoxItem Content="Top right" />
+              <ComboBoxItem Content="Bottom left" />
+              <ComboBoxItem Content="Bottom right" />
+              <ComboBoxItem Content="Centre" />
+            </ComboBox>
+            <TextBlock Grid.Row="1" Text="For" VerticalAlignment="Center" />
+            <NumericUpDown x:Name="ToastSeconds" Grid.Row="1" Grid.Column="1" Width="170" Minimum="0.5" Maximum="30" Increment="0.5" FormatString="0.#" AutomationProperties.Name="Seconds the toast shows" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="seconds" VerticalAlignment="Center" />
+          </Grid>
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Classes="action quiet" Content="Cancel" Click="Cancel_Click" />
+      <Button Classes="action" Content="Save" Background="{DynamicResource AppAccentBrush}" Foreground="{DynamicResource AppAccentTextBrush}" Click="Save_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

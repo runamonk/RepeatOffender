@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RepeatOffender.PreviewWindow"
+        Title="Repeat Offender preview"
+        WindowDecorations="None" ShowActivated="False" ShowInTaskbar="False" Topmost="True"
+        CanResize="False" SizeToContent="WidthAndHeight"
+        Background="{DynamicResource AppTooltipBrush}">
+    <!-- A clip's preview, shown beside the window or the mouse. It never takes the focus. -->
+    <Border x:Name="Frame" BorderBrush="{DynamicResource AppLineBrush}" BorderThickness="1" Padding="10">
+        <Panel>
+            <TextBlock x:Name="PreviewText" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+            <!-- Markdown, formatted (MarkdownView.cs). Clipped, as a long one runs past the size. -->
+            <Border x:Name="PreviewMarkdown" ClipToBounds="True" />
+            <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="DownOnly" />
+        </Panel>
+    </Border>
+</Window>

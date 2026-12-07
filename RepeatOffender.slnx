@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RepeatOffender.Core/RepeatOffender.Core.csproj" />
+    <Project Path="src/RepeatOffender/RepeatOffender.csproj" />
+    <Project Path="src/RepeatOffender.Updater/RepeatOffender.Updater.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RepeatOffender.Tests/RepeatOffender.Tests.csproj" />
+  </Folder>
+</Solution>

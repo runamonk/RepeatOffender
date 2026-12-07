@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RepeatOffender"
+        x:Class="RepeatOffender.MainWindow"
+        Title="Repeat Offender"
+        Icon="/Assets/RepeatOffender.ico"
+        Width="380" Height="560" MinWidth="260" MinHeight="240"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual">
+    <Window.Styles>
+        <!-- Image clips: same-size tiles, as many to a row as fit. -->
+        <Style Selector="ListBoxItem.tile">
+            <Setter Property="Width" Value="112" />
+            <Setter Property="Height" Value="88" />
+            <Setter Property="Margin" Value="0,2,4,2" />
+            <Setter Property="Padding" Value="5" />
+        </Style>
+        <!-- Hovering selects, so the selection is the only highlight; none on a clip the arrow keys left. -->
+        <Style Selector="ListBoxItem:pointerover:not(:selected) /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+    </Window.Styles>
+    <!-- No toolbar: the menu is on the tray icon and on a right-click of the title bar (MainWindow.Menu.cs). -->
+    <DockPanel x:Name="Root">
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="14,2,14,6">
+            <TextBlock x:Name="StatusText" FontSize="11" Opacity="0.75" />
+            <TextBlock Grid.Column="1" x:Name="NoticeText" FontSize="11" Foreground="{DynamicResource AppErrorBrush}" />
+        </Grid>
+
+        <Panel>
+            <!-- Wraps, so images sit side by side as tiles; text clips are sized to the full width (SizeContainer). -->
+            <ListBox x:Name="ClipList" Background="Transparent" Margin="6,6,6,0" Tapped="ClipList_Tapped"
+                     AutoScrollToSelectedItem="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ContextMenu>
+                    <ContextMenu x:Name="ClipMenu" Opening="ClipMenu_Opening">
+                        <MenuItem Header="Copy" InputGesture="Enter" Click="Copy_Click" />
+                        <MenuItem x:Name="PinItem" Header="Keep as a trophy" InputGesture="Ctrl+T" Click="Pin_Click" />
+                        <MenuItem Header="Save as…" Click="SaveAs_Click" />
+                        <Separator />
+                        <MenuItem Header="Delete" InputGesture="Delete" Click="Delete_Click" />
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:ClipItem">
+                        <Panel>
+                            <Grid ColumnDefinitions="Auto,*" Background="Transparent" IsVisible="{Binding !IsImage}">
+                                <TextBlock Classes="icon" Text="&#xE718;" FontSize="12" IsVisible="{Binding Pinned}"
+                                           Foreground="{DynamicResource AppAccentBrush}" Margin="0,3,8,0" VerticalAlignment="Top"
+                                           ToolTip.Tip="Trophy" />
+                                <TextBlock Classes="icon" Text="&#xE916;" FontSize="12" IsVisible="{Binding Expires}"
+                                           Foreground="{DynamicResource AppAccentBrush}" Margin="0,3,8,0" VerticalAlignment="Top"
+                                           ToolTip.Tip="{Binding ExpiresTip}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Preview}"
+                                           TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                            <!-- An image tile. Hovering over any clip shows the preview window (MainWindow.Preview.cs). -->
+                            <Panel Background="Transparent" IsVisible="{Binding IsImage}">
+                                <Image Source="{Binding Thumbnail}" Stretch="Uniform" StretchDirection="DownOnly" />
+                                <Border IsVisible="{Binding Pinned}" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="4"
+                                        Padding="3" HorizontalAlignment="Left" VerticalAlignment="Top" ToolTip.Tip="Trophy">
+                                    <TextBlock Classes="icon" Text="&#xE718;" FontSize="11" Foreground="{DynamicResource AppAccentBrush}" />
+                                </Border>
+                            </Panel>
+                        </Panel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="EmptyText" Text="No evidence yet. Copy something." Opacity="0.6"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Panel>
+    </DockPanel>
+</Window>

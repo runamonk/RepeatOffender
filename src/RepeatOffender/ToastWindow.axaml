@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RepeatOffender.ToastWindow"
+        Title="Repeat Offender toast"
+        WindowDecorations="None" ShowActivated="False" ShowInTaskbar="False" Topmost="True"
+        CanResize="False" SizeToContent="WidthAndHeight"
+        Background="{DynamicResource AppTooltipBrush}">
+    <!-- A short note that something happened, such as a password being copied. It never takes the focus. -->
+    <Border x:Name="Frame" BorderBrush="{DynamicResource AppAccentBrush}" BorderThickness="1" Padding="14,10">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Source="/Assets/RepeatOffender.png" Width="32" Height="32" VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center" Spacing="2">
+                <TextBlock x:Name="Heading" FontWeight="SemiBold" />
+                <TextBlock x:Name="Detail" FontSize="12" Opacity="0.75" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
