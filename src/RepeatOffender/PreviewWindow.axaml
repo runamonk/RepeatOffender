@@ -7,11 +7,18 @@
         Background="{DynamicResource AppTooltipBrush}">
     <!-- A clip's preview, shown beside the window or the mouse. It never takes the focus. -->
     <Border x:Name="Frame" BorderBrush="{DynamicResource AppLineBrush}" BorderThickness="1" Padding="10">
-        <Panel>
+        <DockPanel>
+            <!-- The clip's note, if it has one, above the clip. -->
+            <Border x:Name="NoteFrame" DockPanel.Dock="Top" BorderBrush="{DynamicResource AppLineBrush}"
+                    BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                <TextBlock x:Name="NoteText" TextWrapping="Wrap" Foreground="{DynamicResource AppAccentBrush}" />
+            </Border>
+            <Panel>
             <TextBlock x:Name="PreviewText" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
             <!-- Markdown, formatted (MarkdownView.cs). Clipped, as a long one runs past the size. -->
             <Border x:Name="PreviewMarkdown" ClipToBounds="True" />
             <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="DownOnly" />
-        </Panel>
+            </Panel>
+        </DockPanel>
     </Border>
 </Window>

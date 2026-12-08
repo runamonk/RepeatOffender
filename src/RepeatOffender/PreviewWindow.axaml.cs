@@ -25,6 +25,9 @@ public partial class PreviewWindow : Window
         PreviewText.MaxWidth = PreviewText.MaxHeight = size;
         PreviewMarkdown.MaxWidth = PreviewMarkdown.MaxHeight = size;
         PreviewImage.MaxWidth = PreviewImage.MaxHeight = size;
+        NoteFrame.IsVisible = item.Clip.Note != null;
+        NoteText.Text = item.Clip.Note;
+        NoteText.MaxWidth = size;
         if (item.IsImage)
         {
             // The full image, not the list's thumbnail, so a big preview stays sharp.

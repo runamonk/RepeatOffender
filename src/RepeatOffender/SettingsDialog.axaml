@@ -155,7 +155,7 @@
             <NumericUpDown x:Name="PasswordSeconds" Width="130" Minimum="0" Maximum="86400" Increment="15" FormatString="0" AutomationProperties.Name="Seconds before a password removes itself" />
             <TextBlock Text="seconds" VerticalAlignment="Center" />
           </StackPanel>
-          <TextBlock Text="0 keeps them. Either way they're kept out of Windows' clipboard history. Ctrl+T on one keeps it for good."
+          <TextBlock Text="0 keeps them. Either way they're kept out of Windows' clipboard history. Ctrl+K on one keeps it for good."
                      TextWrapping="Wrap" Opacity="0.65" Margin="28,-8,0,0" />
 
           <CheckBox x:Name="PasswordToast" Content="Show a toast when a password is copied" Margin="0,10,0,0" />

@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RepeatOffender.NoteDialog"
+        Title="Note" Width="380" SizeToContent="Height" CanResize="False"
+        Icon="/Assets/RepeatOffender.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource AppSurfaceBrush}">
+  <!-- A reminder of what a clip is for. It shows in the clip's preview. -->
+  <StackPanel Margin="20" Spacing="12">
+    <TextBlock Text="Note" FontSize="18" FontWeight="SemiBold" />
+    <TextBox x:Name="Memo" AcceptsReturn="True" TextWrapping="Wrap" Height="110"
+             PlaceholderText="What's this for?" AutomationProperties.Name="Note" />
+    <TextBlock Text="Shows in the clip's preview, and search finds it. Leave it empty to remove it. Ctrl+Enter saves."
+               TextWrapping="Wrap" Opacity="0.65" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Classes="action quiet" Content="Cancel" Click="Cancel_Click" />
+      <Button Classes="action" Content="Save" Background="{DynamicResource AppAccentBrush}" Foreground="{DynamicResource AppAccentTextBrush}" Click="Save_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -41,15 +41,18 @@ dotnet run --project src/RepeatOffender -- --data ./TestData
   pick a clip, Enter or a click puts it on the clipboard and hides the window, Escape
   clears the search and then hides the window.
 - Right-click a clip to copy it, keep it as a trophy, save it to a file, or delete it
-  (Ctrl+T and Delete also work). Trophies are pinned clips: they stay on top and are never pruned
+  (Ctrl+K and Delete also work). Trophies are pinned clips: they stay on top and are never pruned
   or destroyed. Drag a trophy to reorder them, or use Ctrl+Up and Ctrl+Down.
+- **Note…** on the right-click menu adds a reminder of what a clip is for. It shows at the
+  top of the clip's preview, search finds it, and it goes when the clip does. Notes are kept
+  in `clips/notes.json`.
 - No toolbar. The menu is on the tray icon and on a right-click of the title bar (Alt+Space
   still opens Windows' own window menu).
 - **Keep on top** (Ctrl+P) keeps the window on top and stops it hiding when it loses focus.
 - **Generate password** puts a random password on the clipboard. It never goes in Windows'
   clipboard history. Repeat Offender doesn't keep it either, unless **Keep generated passwords
   in the history** is on (Settings, Passwords): then it's listed with a timer and deletes
-  itself after the time set there, or stays if that's 0. Ctrl+T on it keeps it for good.
+  itself after the time set there, or stays if that's 0. Ctrl+K on it keeps it for good.
   The deadline is saved in `clips/expiring.json`, so closing Repeat Offender doesn't make
   a password permanent. A small toast says it's been copied, since the password hotkey
   usually fires while Repeat Offender is hidden. It never takes the focus.

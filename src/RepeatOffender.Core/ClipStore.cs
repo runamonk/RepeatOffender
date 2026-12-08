@@ -7,15 +7,18 @@ public enum ClipKind { Text, Image }
 
 // Text is null for images. Hash is only kept for images, to spot the same picture copied twice.
 // Expires (UTC) is set on a clip that deletes itself, such as a generated password.
-public sealed record Clip(string Id, ClipKind Kind, string FilePath, string? Text, string? Hash, bool Pinned, DateTime? Expires = null);
+// Note is the user's own reminder of what the clip is for.
+public sealed record Clip(string Id, ClipKind Kind, string FilePath, string? Text, string? Hash, bool Pinned, DateTime? Expires = null, string? Note = null);
 
 // One file per clip: text as .txt, images as .png. File names start with the time they were
 // copied, so newest first is just reverse name order. Pinned clips (trophies) are listed in pins.json,
 // and clips that delete themselves in expiring.json, so a restart doesn't make them permanent.
+// Notes are kept in notes.json.
 public sealed class ClipStore
 {
     private const string PinsFile = "pins.json";
     private const string ExpiringFile = "expiring.json";
+    private const string NotesFile = "notes.json";
     private readonly List<Clip> _clips = [];
 
     public string Folder { get; }
@@ -41,6 +44,9 @@ public sealed class ClipStore
         var expiring = ReadJson<Dictionary<string, DateTime>>(ExpiringFile) ?? [];
         _clips.AddRange(found.Values.OrderByDescending(c => c.Id, StringComparer.Ordinal)
             .Select(c => expiring.TryGetValue(c.Id, out var at) ? c with { Expires = at } : c));
+        var notes = ReadJson<Dictionary<string, string>>(NotesFile) ?? [];
+        for (var i = 0; i < _clips.Count; i++)
+            if (notes.TryGetValue(_clips[i].Id, out var note)) _clips[i] = _clips[i] with { Note = note };
     }
 
     // Null when nothing changed: blank text, a trophy, or what's already on top.
@@ -74,8 +80,10 @@ public sealed class ClipStore
         var id = NewId();
         var path = Path.Combine(Folder, id + extension);
         write(path);
-        var clip = create(id, path);
+        // Copying it again keeps its note.
+        var clip = create(id, path) with { Note = existing?.Note };
         _clips.Insert(PinnedCount, clip);
+        if (clip.Note != null) WriteNotes();
         return clip;
     }
 
@@ -90,6 +98,7 @@ public sealed class ClipStore
         _clips.Remove(clip);
         _clips.Insert(PinnedCount, clip with { Id = newId, FilePath = path });
         if (clip.Expires != null) WriteExpiring();
+        if (clip.Note != null) WriteNotes();
     }
 
     public void Delete(string id)
@@ -99,6 +108,17 @@ public sealed class ClipStore
         _clips.Remove(clip);
         if (clip.Pinned) WritePins();
         if (clip.Expires != null) WriteExpiring();
+        if (clip.Note != null) WriteNotes();
+    }
+
+    // Blank removes the note.
+    public void SetNote(string id, string? note)
+    {
+        if (Find(id) is not { } clip) return;
+        note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
+        if (note == clip.Note) return;
+        _clips[_clips.IndexOf(clip)] = clip with { Note = note };
+        WriteNotes();
     }
 
     // A trophy is kept, so pinning a self-deleting clip makes it permanent.
@@ -162,6 +182,7 @@ public sealed class ClipStore
         query = query.Trim();
         if (query.Length == 0) return true;
         if (query.Equals(":image", StringComparison.OrdinalIgnoreCase)) return clip.Kind == ClipKind.Image;
+        if (clip.Note?.Contains(query, StringComparison.OrdinalIgnoreCase) == true && !query.StartsWith(':')) return true;
         if (clip.Text is not { } text) return false;
         if (query.Equals(":link", StringComparison.OrdinalIgnoreCase))
         {
@@ -203,6 +224,9 @@ public sealed class ClipStore
 
     private void WriteExpiring() => AtomicFile.WriteAllText(Path.Combine(Folder, ExpiringFile),
         JsonSerializer.Serialize(_clips.Where(c => c.Expires != null).ToDictionary(c => c.Id, c => c.Expires!.Value)));
+
+    private void WriteNotes() => AtomicFile.WriteAllText(Path.Combine(Folder, NotesFile),
+        JsonSerializer.Serialize(_clips.Where(c => c.Note != null).ToDictionary(c => c.Id, c => c.Note!)));
 
     // Sortable by time; the random tail keeps two copies in the same tick apart.
     private static string NewId() => $"{DateTime.UtcNow:yyyyMMdd-HHmmss-fffffff}-{Random.Shared.Next(0x10000):x4}";

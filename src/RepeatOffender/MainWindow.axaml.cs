@@ -492,7 +492,7 @@ public partial class MainWindow : Window
             case Key.P when e.KeyModifiers == KeyModifiers.Control:
                 SetKeepOnTop(!Topmost);
                 break;
-            case Key.T when e.KeyModifiers == KeyModifiers.Control:
+            case Key.K when e.KeyModifiers == KeyModifiers.Control:
                 TogglePin();
                 break;
             case Key.Up when e.KeyModifiers == KeyModifiers.Control:
@@ -549,6 +549,7 @@ public partial class MainWindow : Window
             return;
         }
         PinItem.Header = item.Pinned ? "Release the trophy" : "Keep as a trophy";
+        NoteItem.Header = item.Clip.Note == null ? "Add a note…" : "Edit the note…";
     }
 
     private void Copy_Click(object? sender, RoutedEventArgs e) => _ = UseSelected();
@@ -565,6 +566,24 @@ public partial class MainWindow : Window
     }
 
     private void Delete_Click(object? sender, RoutedEventArgs e) => DeleteSelected();
+
+    private async void Note_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ClipList.SelectedItem is not ClipItem item) return;
+        // A dialog takes the focus, which mustn't hide the window.
+        _busy = true;
+        try
+        {
+            if (await new NoteDialog(item.Clip.Note).ShowDialog<string?>(this) is not { } note) return;
+            _store.SetNote(item.Clip.Id, note);
+            Refresh();
+        }
+        finally
+        {
+            _busy = false;
+            Activate();
+        }
+    }
 
     private async void SaveAs_Click(object? sender, RoutedEventArgs e)
     {

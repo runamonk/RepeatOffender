@@ -39,7 +39,8 @@
                 <ListBox.ContextMenu>
                     <ContextMenu x:Name="ClipMenu" Opening="ClipMenu_Opening">
                         <MenuItem Header="Copy" InputGesture="Enter" Click="Copy_Click" />
-                        <MenuItem x:Name="PinItem" Header="Keep as a trophy" InputGesture="Ctrl+T" Click="Pin_Click" />
+                        <MenuItem x:Name="PinItem" Header="Keep as a trophy" InputGesture="Ctrl+K" Click="Pin_Click" />
+                        <MenuItem x:Name="NoteItem" Header="Note…" Click="Note_Click" />
                         <MenuItem Header="Save as…" Click="SaveAs_Click" />
                         <Separator />
                         <MenuItem Header="Delete" InputGesture="Delete" Click="Delete_Click" />

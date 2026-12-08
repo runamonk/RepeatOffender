@@ -84,6 +84,32 @@ public sealed class ClipStoreTests : IDisposable
     }
 
     [Fact]
+    public void NotesFollowTheClipAndGoWithIt()
+    {
+        var store = new ClipStore(_folder);
+        var secret = store.AddText("x7Fq!")!;
+        store.AddText("newer");
+        store.SetNote(secret.Id, "  router admin  ");
+        Assert.Equal("router admin", store.Clips.Single(c => c.Text == "x7Fq!").Note);
+
+        // Using it again renames it, and copying it again replaces it; the note stays either way.
+        store.Touch(secret.Id);
+        store.AddText("newer");
+        store.AddText("x7Fq!");
+        var reloaded = new ClipStore(_folder);
+        var clip = reloaded.Clips.Single(c => c.Text == "x7Fq!");
+        Assert.Equal("router admin", clip.Note);
+        Assert.True(ClipStore.Matches(clip, "ROUTER"));
+
+        reloaded.SetNote(clip.Id, " ");
+        Assert.Null(new ClipStore(_folder).Clips.Single(c => c.Text == "x7Fq!").Note);
+
+        reloaded.SetNote(clip.Id, "again");
+        reloaded.Delete(clip.Id);
+        Assert.DoesNotContain("again", File.ReadAllText(Path.Combine(_folder, "notes.json")));
+    }
+
+    [Fact]
     public void UnpinnedClipGoesBackToItsPlaceByAge()
     {
         var store = new ClipStore(_folder);
