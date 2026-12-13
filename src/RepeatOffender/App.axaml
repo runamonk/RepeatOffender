@@ -5,6 +5,7 @@
 
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
         <Style Selector=":is(Control)">
             <Setter Property="ToolTip.Placement" Value="Top" />
             <Setter Property="ToolTip.VerticalOffset" Value="5" />
@@ -59,6 +60,10 @@
             <Setter Property="CornerRadius" Value="7" />
             <Setter Property="Padding" Value="12,8" />
             <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AppAccentTextBrush}" />
         </Style>
         <Style Selector="Button.quiet, ToggleButton.quiet">
             <Setter Property="Background" Value="Transparent" />

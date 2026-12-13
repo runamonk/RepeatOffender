@@ -28,6 +28,8 @@ public partial class MainWindow : Window
     private readonly Dictionary<string, Bitmap> _thumbnails = [];
     private PasterSettings _settings;
     private AppColorTheme _theme;
+    // themes.json beside the settings, so themes can be edited and shared like the other apps'.
+    private readonly ThemeCatalog _themes = new(Program.DataFolder);
     private bool _monitoring = true;
     private bool _hotkeysReleased;
     // A file dialog is open, so losing the focus mustn't hide the window.
@@ -51,7 +53,10 @@ public partial class MainWindow : Window
         _store.RemoveExpired(DateTime.UtcNow);
         _store.Prune(_settings.MaxClips);
 
-        _theme = AppThemes.Resolve(_settings.ColorTheme);
+        try { _themes.Reload(_settings.ColorTheme); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
+        { Trace.TraceWarning("Couldn't read themes.json, so the built-in themes are used: " + e.Message); }
+        _theme = _themes.Resolve(_settings.ColorTheme);
         AppThemes.Apply(_theme);
 
         Width = _settings.WindowWidth;
@@ -474,6 +479,26 @@ public partial class MainWindow : Window
         _settings = _settings with { ColorTheme = theme.Name };
         _settings.Save();
         UpdateTrayMenu();
+    }
+
+    private async Task EditThemes()
+    {
+        // A dialog needs a visible owner, and from the tray the window may be hidden.
+        if (!IsVisible) ShowPaster();
+        _busy = true;
+        try
+        {
+            var dialog = new ThemeEditorDialog(_themes, _theme.Name);
+            dialog.Opened += (_, _) => AppThemes.ApplyTitleBar(dialog, _theme);
+            if (await dialog.ShowDialog<bool>(this)) SetTheme(_themes.Resolve(_theme.Name));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        { Notice("Could not open the themes file: " + e.Message, error: true); }
+        finally
+        {
+            _busy = false;
+            Activate();
+        }
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

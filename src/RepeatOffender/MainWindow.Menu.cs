@@ -27,8 +27,9 @@ public partial class MainWindow
         yield return new("Monitor clipboard", ToggleMonitoring, _monitoring);
         yield return new("Generate password", () => _ = CopyPassword());
         yield return Separator;
-        yield return new("Theme", Items: AppThemes.All.OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
-            .Select(t => new Command(t.Name, () => SetTheme(t), t.Name == _theme.Name, Radio: true)).ToArray());
+        yield return new("Theme", Items: _themes.Themes.OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+            .Select(t => new Command(t.Name, () => SetTheme(t), t.Name == _theme.Name, Radio: true))
+            .Append(Separator).Append(new Command("Edit themes…", () => _ = EditThemes())).ToArray());
         yield return new("Settings…", OpenSettings);
         yield return new("Check for updates", () => _ = CheckNow());
         yield return new("Open evidence locker", () => Open(_store.Folder));

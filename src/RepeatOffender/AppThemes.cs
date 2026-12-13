@@ -14,7 +14,10 @@ namespace RepeatOffender;
 internal sealed record AppColorTheme(string Name, bool Dark, string Surface, string Text, string Accent, string Selection, string Icon, string Line, string Link,
     string? Swatch = null, string? Code = null, string? Tooltip = null, string? AccentText = null, string? Notice = null, string? NoticeText = null, string? Error = null)
 {
+    [JsonIgnore] public string CodeOrDefault => Code ?? AppThemes.Mix(Surface, Text, 0.08);
     [JsonIgnore] public string TooltipOrDefault => Tooltip ?? AppThemes.Mix(Surface, Text, 0.12);
+    [JsonIgnore] public string NoticeOrDefault => Notice ?? (Dark ? Selection : "#FFF0CA");
+    [JsonIgnore] public string NoticeTextOrDefault => NoticeText ?? (Dark ? Text : "#594718");
     [JsonIgnore] public string AccentTextOrDefault => AccentText ?? (Dark ? Surface : "#FFFFFF");
     [JsonIgnore] public string ErrorOrDefault => Error ?? (Dark ? "#FF7777" : "#B42318");
 }
